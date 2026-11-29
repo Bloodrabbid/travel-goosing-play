@@ -1,0 +1,1 @@
+import{a as e,h as t}from"./index-B1_JA5i_.js";var n=(t?.ambience??e).setAmbience;export{n as t};
