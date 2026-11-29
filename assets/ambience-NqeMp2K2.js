@@ -1,0 +1,1 @@
+import{a as e,h as t}from"./index-R_pyU2Qs.js";var n=(t?.ambience??e).setAmbience;export{n as t};
