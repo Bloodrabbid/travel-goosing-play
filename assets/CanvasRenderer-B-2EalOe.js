@@ -1,0 +1,1 @@
+export{a as CanvasRenderer}from"./hello-CsVoBfx5.js";

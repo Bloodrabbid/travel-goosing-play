@@ -1,0 +1,1 @@
+export{r as WebGPURenderer}from"./hello-CsVoBfx5.js";
