@@ -1,0 +1,1 @@
+export{r as WebGPURenderer}from"./hello-nBgHEDD3.js";
