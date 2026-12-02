@@ -1,0 +1,1 @@
+export{r as WebGPURenderer}from"./hello-DGVXvQP2.js";
