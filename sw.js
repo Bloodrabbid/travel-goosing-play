@@ -7,19 +7,18 @@
 // из кэша всегда та версия, что нужна странице); сама страница — из сети, чтобы новая версия была видна сразу, а без
 // сети — из кэша. Английская версия в папке en/ — своя сборка, её запросы этот рабочий не трогает.
 const SCOPE = new URL(self.registration.scope);
-const CACHE = "tg-offline:" + SCOPE.pathname;
+const CACHE = 'tg-offline:' + SCOPE.pathname;
 const PAGE_WAIT_MS = 5000;
 
-self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 
-self.addEventListener("fetch", (e) => {
+self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== "GET") return;
+  if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== SCOPE.origin || !url.pathname.startsWith(SCOPE.pathname))
-    return;
-  if (url.pathname.startsWith(SCOPE.pathname + "en/")) return;
+  if (url.origin !== SCOPE.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
+  if (url.pathname.startsWith(SCOPE.pathname + 'en/')) return;
   e.respondWith(handle(req, url));
 });
 
@@ -28,32 +27,25 @@ async function handle(req, url) {
   const cache = await caches.open(CACHE);
   const name = url.pathname.slice(SCOPE.pathname.length);
   // страница: сначала сеть (новая версия), нет сети или она молчит — скачанная
-  if (req.mode === "navigate" || name === "" || name === "index.html") {
+  if (req.mode === 'navigate' || name === '' || name === 'index.html') {
     try {
       return await waitFor(fetch(req), PAGE_WAIT_MS);
     } catch {
-      return (
-        (await cache.match(req, { ignoreSearch: true })) ||
-        (await cache.match("index.html")) ||
-        Response.error()
-      );
+      return (await cache.match(req, { ignoreSearch: true })) || (await cache.match('index.html')) || Response.error();
     }
   }
   // что сверяет версии — только из сети
-  if (name === "version.json" || name === "offline.json" || name === "sw.js")
-    return fetch(req);
+  if (name === 'version.json' || name === 'offline.json' || name === 'sw.js') return fetch(req);
   // файлы игры: точный адрес, потом без ?v= (звук-«будильник» берётся без отпечатка), иначе — сеть
-  const hit =
-    (await cache.match(req, { ignoreVary: true })) ||
-    (await cache.match(req, { ignoreSearch: true, ignoreVary: true }));
+  const hit = (await cache.match(req, { ignoreVary: true })) || (await cache.match(req, { ignoreSearch: true, ignoreVary: true }));
   if (!hit) return fetch(req);
-  const range = req.headers.get("range");
+  const range = req.headers.get('range');
   return range ? part(hit, range) : hit;
 }
 
 function waitFor(p, ms) {
   return new Promise((ok, bad) => {
-    const t = setTimeout(() => bad(new Error("timeout")), ms);
+    const t = setTimeout(() => bad(new Error('timeout')), ms);
     p.then(
       (r) => {
         clearTimeout(t);
@@ -83,16 +75,15 @@ async function part(res, range) {
   if (start >= size)
     return new Response(null, {
       status: 416,
-      headers: { "Content-Range": `bytes */${size}` },
+      headers: { 'Content-Range': `bytes */${size}` },
     });
   return new Response(buf.slice(start, end + 1), {
     status: 206,
     headers: {
-      "Content-Type":
-        res.headers.get("Content-Type") || "application/octet-stream",
-      "Content-Range": `bytes ${start}-${end}/${size}`,
-      "Content-Length": String(end - start + 1),
-      "Accept-Ranges": "bytes",
+      'Content-Type': res.headers.get('Content-Type') || 'application/octet-stream',
+      'Content-Range': `bytes ${start}-${end}/${size}`,
+      'Content-Length': String(end - start + 1),
+      'Accept-Ranges': 'bytes',
     },
   });
 }
