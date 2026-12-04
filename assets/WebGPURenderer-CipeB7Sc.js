@@ -1,0 +1,1 @@
+export{r as WebGPURenderer}from"./hello-DQYL2x9j.js";
