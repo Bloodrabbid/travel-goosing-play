@@ -1,0 +1,1 @@
+import{S as e,a as t}from"./index-CYTfs2u9.js";var n=(e?.ambience??t).setAmbience;export{n as t};
