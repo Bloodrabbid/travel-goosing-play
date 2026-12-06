@@ -1,1 +1,0 @@
-import{S as e,a as t}from"./index-DqMYtkPj.js";var n=(e?.ambience??t).setAmbience;export{n as t};
