@@ -1,1 +1,0 @@
-export{r as WebGPURenderer}from"./hello-B3XimUX1.js";
