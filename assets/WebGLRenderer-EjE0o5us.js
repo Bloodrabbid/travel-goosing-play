@@ -1,1 +1,0 @@
-export{i as WebGLRenderer}from"./hello-BY3Ea4KG.js";
