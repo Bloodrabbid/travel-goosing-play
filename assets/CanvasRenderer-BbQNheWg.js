@@ -1,0 +1,1 @@
+export{a as CanvasRenderer}from"./hello-BY3Ea4KG.js";
