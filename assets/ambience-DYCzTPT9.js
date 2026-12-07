@@ -1,0 +1,1 @@
+import{Dn as e,Wn as t}from"./index-C_suMnuX.js";var n=(t?.ambience??e).setAmbience;export{n as t};

@@ -1,0 +1,1 @@
+function e(e){history.replaceState(history.state,``,`#${e.replace(/^#/,``)}`),location.reload()}function t(e){location.replace(e)}function n(){document.addEventListener(`click`,e=>{e.target?.closest?.(`a[href^="#"]`)&&e.preventDefault()},!0)}export{t as n,n as r,e as t};
